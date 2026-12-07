@@ -5,19 +5,20 @@
 version: 2
 updates:
   - package-ecosystem: "docker"
-    directory: "/"
+    directories:
+      - "/"
+      - "/api"
     schedule:
       interval: "weekly"
       day: "sunday"
       time: "21:00"
       timezone: "America/Los_Angeles"
-  - package-ecosystem: "docker"
-    directory: "/api"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "21:00"
-      timezone: "America/Los_Angeles"
+    cooldown:
+      default-days: 7
+    groups:
+      docker-images:
+        patterns:
+          - "*"
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
@@ -25,6 +26,8 @@ updates:
       day: "thursday"
       time: "21:00"
       timezone: "America/Los_Angeles"
+    cooldown:
+      default-days: 7
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -32,7 +35,24 @@ updates:
       day: "tuesday"
       time: "21:00"
       timezone: "America/Los_Angeles"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "omec-project/.github/*"
     groups:
       actions-deps:
+        patterns:
+          - "*"
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "21:00"
+      timezone: "America/Los_Angeles"
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit-hooks:
         patterns:
           - "*"
