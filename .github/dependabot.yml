@@ -28,6 +28,10 @@ updates:
       timezone: "America/Los_Angeles"
     cooldown:
       default-days: 7
+    groups:
+      go-deps:
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
