@@ -283,7 +283,7 @@ func (c *PfcpSimCfg) ModifySession(baseID int,
 		ID := uint32(i + 1)
 		teid := uint32(i + 1)
 
-		for j := 0; j < len(appFilters); j++ {
+		for range appFilters {
 			downlinkFAR := session.NewFARBuilder().
 				WithID(ID). // Same FARID that was generated in create sessions
 				WithMethod(session.Update).
