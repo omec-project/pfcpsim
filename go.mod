@@ -3,10 +3,10 @@ module github.com/omec-project/pfcpsim
 go 1.27.4
 
 require (
-	github.com/urfave/cli/v3 v3.15.2
+	github.com/urfave/cli/v3 v3.16.3
 	github.com/wmnsk/go-pfcp v0.0.24
 	go.uber.org/zap v1.28.0
-	google.golang.org/grpc v1.87.0-dev
+	google.golang.org/grpc v1.88.0-dev
 	google.golang.org/protobuf v1.36.12
 )
 
